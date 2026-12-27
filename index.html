@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX DROP — App & Game Hub</title>
+  <style>
+    :root {
+      --bg: #070510;
+      --panel: rgba(18, 13, 36, 0.88);
+      --border: rgba(168, 85, 247, 0.28);
+      --text: #f5f3ff;
+      --muted: #a199be;
+      --violet: #8b5cf6;
+      --cyan: #00f5ff;
+      --pink: #ff2a85;
+      --gold: #ffd166;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(0, 245, 255, 0.16), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+
+    .nav a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero {
+      margin-top: 22px;
+      padding: 30px 26px;
+      border-radius: 22px;
+      border: 1px solid rgba(0, 245, 255, 0.25);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(10, 8, 22, 0.95) 60%);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      letter-spacing: 1px;
+    }
+
+    .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      max-width: 650px;
+      line-height: 1.55;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .filter-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      color: #fff;
+      border-color: var(--cyan);
+      background: rgba(0, 245, 255, 0.14);
+    }
+
+    .grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 16px;
+    }
+
+    .app-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .banner {
+      height: 108px;
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(7, 5, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: linear-gradient(90deg, var(--violet), var(--pink));
+      border: none;
+    }
+
+    .btn.cyan {
+      border-color: rgba(0, 245, 255, 0.5);
+      color: var(--cyan);
+      background: rgba(0, 245, 255, 0.1);
+    }
+
+    .install-box {
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .install-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .install-box ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .player-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 12, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      z-index: 40;
+      padding: 14px;
+      gap: 10px;
+    }
+
+    .player-modal.open {
+      display: flex;
+    }
+
+    .player-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+    }
+
+    .player-frame {
+      flex: 1;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #06040e;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #141028;
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.2s ease;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">APEX DROP</div>
+      <nav class="nav">
+        <a href="#katalog">Katalog</a>
+        <a href="#instalacija">Instalacija</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="featuredHero"></section>
+
+    <section id="katalog">
+      <div class="toolbar">
+        <input class="search" id="searchInput" type="search" placeholder="Pretraži aplikaciju ili igru..." />
+        <button class="filter-btn active" data-filter="all">Sve</button>
+        <button class="filter-btn" data-filter="game">Igre</button>
+        <button class="filter-btn" data-filter="app">Aplikacije</button>
+        <button class="filter-btn" data-filter="tool">Alati / Modovi</button>
+        <button class="filter-btn" data-filter="soon">Uskoro</button>
+      </div>
+      <div class="grid" id="appsGrid"></div>
+    </section>
+
+    <section class="install-box" id="instalacija">
+      <h2>Kako da instaliraš (.apk / .zip)</h2>
+      <ol>
+        <li>Skini fajl za izabranu aplikaciju ili igru iz kataloga.</li>
+        <li>Za <strong>.apk</strong> na Androidu: ako zatraži, uključi <em>Install unknown apps</em> za pregledač ili Fajlove, pa pokreni instalaciju.</li>
+        <li>Za <strong>.zip</strong> (paketi/modovi): raspakuj u odgovarajući folder aplikacije.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="player-modal" id="playerModal">
+    <div class="player-bar">
+      <strong id="playerTitle">NEON DRIFT</strong>
+      <div style="display:flex;gap:8px;">
+        <a class="btn cyan" id="playerDirectLink" href="./neon-drift.html">Otvori ceo ekran</a>
+        <button class="btn" type="button" id="closePlayerBtn">Zatvori</button>
+      </div>
+    </div>
+    <iframe class="player-frame" id="playerFrame" src="about:blank"></iframe>
+  </div>
+
+  <div class="toast" id="toast">Link kopiran</div>
+
+  <script>
+    const CATALOG = [
+      {
+        id: "neon-drift",
+        title: "NEON DRIFT",
+        kind: "game",
+        platform: "Android APK + Web",
+        version: "v1.0",
+        size: "5,94 MB",
+        gradient: "linear-gradient(135deg, rgba(255,42,133,0.48), rgba(0,245,255,0.24))",
+        desc: "Noćni auto-put, nitro, combo near-miss bonusi, garaža i Dino progresija nivoa.",
+        url: "./neon-drift.apk",
+        playUrl: "./neon-drift.html",
+        buttonLabel: "Preuzmi .apk",
+        ready: true
+      },
+      {
+        id: "apex-companion",
+        title: "APEX COMPANION",
+        kind: "app",
+        platform: "Android APK",
+        version: "v0.9",
+        size: "TBD",
+        gradient: "linear-gradient(135deg, rgba(139,92,246,0.52), rgba(255,209,102,0.22))",
+        desc: "Pomoćna aplikacija za brzi pregled izdanja, beleške i linkove.",
+        url: "./downloads/apex-companion-v0.9.apk",
+        buttonLabel: "Skini .APK",
+        ready: false
+      },
+      {
+        id: "audio-pack-01",
+        title: "STAL / PHONK PACK",
+        kind: "tool",
+        platform: "ZIP Pack",
+        version: "v1.2",
+        size: "TBD",
+        gradient: "linear-gradient(135deg, rgba(34,197,94,0.36), rgba(0,245,255,0.2))",
+        desc: "Paket prilagođenih zvukova i resursa za lične eksperimente.",
+        url: "./downloads/audio-pack-v1.2.zip",
+        buttonLabel: "Skini .ZIP",
+        ready: false
+      },
+      {
+        id: "apex-rooms",
+        title: "APEX ROOMS",
+        kind: "soon",
+        platform: "Android APK",
+        version: "v0.1",
+        size: "—",
+        gradient: "linear-gradient(135deg, rgba(161,153,190,0.25), rgba(18,13,36,0.9))",
+        desc: "Lobby sistem sa kodovima soba čim proradi server.",
+        url: "#",
+        buttonLabel: "Uskoro",
+        ready: false
+      }
+    ];
+
+    let activeFilter = "all";
+    const heroEl = document.getElementById("featuredHero");
+    const gridEl = document.getElementById("appsGrid");
+    const searchEl = document.getElementById("searchInput");
+    const toastEl = document.getElementById("toast");
+    const playerModal = document.getElementById("playerModal");
+    const playerFrame = document.getElementById("playerFrame");
+    const playerTitle = document.getElementById("playerTitle");
+    const playerDirectLink = document.getElementById("playerDirectLink");
+    const closePlayerBtn = document.getElementById("closePlayerBtn");
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function playInBrowser(id) {
+      const item = CATALOG.find(x => x.id === id);
+      if (!item || !item.playUrl) return;
+      playerTitle.textContent = item.title;
+      playerDirectLink.href = item.playUrl;
+      playerFrame.src = item.playUrl;
+      playerModal.classList.add("open");
+    }
+    window.playInBrowser = playInBrowser;
+
+    closePlayerBtn.addEventListener("click", () => {
+      playerModal.classList.remove("open");
+      playerFrame.src = "about:blank";
+    });
+
+    function renderHero() {
+      const featured = CATALOG.find(item => item.ready) || CATALOG[0];
+      heroEl.innerHTML = `
+        <div class="tag">Istaknuto izdanje • ${featured.platform}</div>
+        <h1>${featured.title}</h1>
+        <p class="lead">${featured.desc}</p>
+        <div class="actions">
+          ${featured.playUrl ? `<button class="btn primary" type="button" onclick="playInBrowser('${featured.id}')">Igraj u pregledaču</button>` : ""}
+          ${featured.ready
+            ? `<a class="btn cyan" href="${featured.url}" download="neon-drift.apk">${featured.buttonLabel} (${featured.version})</a>`
+            : `<button class="btn" disabled>Još nema spremnog fajla</button>`
+          }
+          <a class="btn" href="#katalog">Sva izdanja (${CATALOG.length})</a>
+        </div>
+      `;
+    }
+
+    function renderGrid() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = CATALOG.filter(item => {
+        const matchKind = activeFilter === "all" || item.kind === activeFilter;
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.platform.toLowerCase().includes(q);
+        return matchKind && matchQuery;
+      });
+
+      gridEl.innerHTML = filtered.map(item => `
+        <article class="app-card">
+          <div class="banner" style="background:${item.gradient};">
+            <span>${item.title}</span>
+            <span class="badge">${item.version}</span>
+          </div>
+          <div class="meta">
+            <span class="pill">${item.kind.toUpperCase()}</span>
+            <span class="pill">${item.platform}</span>
+            <span class="pill">${item.size}</span>
+          </div>
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;line-height:1.45;">${item.desc}</p>
+          <div class="actions">
+            ${item.playUrl ? `<button class="btn primary" type="button" onclick="playInBrowser('${item.id}')">Igraj u pregledaču</button>` : ""}
+            ${item.ready
+              ? `<a class="btn cyan" href="${item.url}" download="neon-drift.apk">${item.buttonLabel}</a>
+                 <button class="btn" type="button" onclick="copyLink('${item.url}')">Kopiraj link</button>`
+              : `<button class="btn" type="button" disabled>${item.buttonLabel}</button>`
+            }
+          </div>
+        </article>
+      `).join("") || `<p style="color:var(--muted);">Nema pronađenih stavki.</p>`;
+    }
+
+    window.copyLink = async (relUrl) => {
+      const fullUrl = new URL(relUrl, window.location.href).href;
+      try {
+        await navigator.clipboard.writeText(fullUrl);
+        showToast("Link kopiran u clipboard");
+      } catch {
+        showToast(fullUrl);
+      }
+    };
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderGrid();
+      });
+    });
+
+    searchEl.addEventListener("input", renderGrid);
+    renderHero();
+    renderGrid();
+  </script>
+</body>
+</html>
