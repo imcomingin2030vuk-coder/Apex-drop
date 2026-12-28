@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d17" />
+  <title>APEX COMPANION v0.9</title>
+  <style>
+    :root {
+      --bg: #0b0d17;
+      --card: #131726;
+      --card-2: #191f33;
+      --border: #262e49;
+      --text: #eef1ff;
+      --muted: #98a2c7;
+      --accent-1: #ff2e88;
+      --accent-2: #7c3aed;
+      --accent-3: #00d4ff;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.22), transparent 35%),
+        radial-gradient(circle at 85% 0%, rgba(0, 212, 255, 0.14), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 24px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 4px 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      letter-spacing: 0.6px;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(124, 58, 237, 0.45);
+      color: #d8b4fe;
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--muted);
+      margin: 8px 4px 10px;
+    }
+
+    .card {
+      background: rgba(19, 23, 38, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* Inputs & Buttons */
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent-3);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      border: none;
+      box-shadow: 0 6px 18px rgba(255, 46, 136, 0.25);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Notes */
+    .note-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 8px;
+    }
+
+    .note-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .note-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--accent-3);
+      background: transparent;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: #0b0d17;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .note-item.done .note-check {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .note-text {
+      flex: 1;
+      font-size: 14px;
+      line-height: 1.4;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .note-item.done .note-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .note-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Links */
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .link-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .link-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .link-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .link-url {
+      font-size: 11px;
+      color: var(--accent-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Releases */
+    .release-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .release-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .release-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .pill-live {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .pill-wip {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .pill-plan {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .release-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .release-list {
+      list-style: none;
+      font-size: 12.5px;
+      color: #dbe2ff;
+    }
+
+    .release-list li {
+      padding: 2px 0;
+    }
+
+    .release-list li::before {
+      content: "• ";
+      color: var(--accent-3);
+      font-weight: 900;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 16px 8px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(11, 13, 23, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 520px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn span.icon {
+      font-size: 16px;
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+      background: rgba(124, 58, 237, 0.18);
+      border-color: rgba(124, 58, 237, 0.45);
+    }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--accent-3);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: transform 0.22s ease;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">Sačuvano</div>
+
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">AC</div>
+        <div>
+          <h1>APEX COMPANION</h1>
+          <p>Hub asistent · beleške & linkovi</p>
+        </div>
+      </div>
+      <span class="badge">v0.9</span>
+    </header>
+
+    <!-- TAB 1: BELEŠKE -->
+    <section id="tab-notes" class="panel active">
+      <div class="section-title">Brze beleške</div>
+      <div class="card">
+        <textarea id="noteInput" placeholder="Npr. dodaj novu mapu za NEON DRIFT, proveri APK link..."></textarea>
+        <button class="btn btn-primary" id="addNoteBtn">+ Dodaj belešku</button>
+      </div>
+
+      <div class="card" id="notesContainer"></div>
+    </section>
+
+    <!-- TAB 2: LINKOVI -->
+    <section id="tab-links" class="panel">
+      <div class="section-title">Dodaj prečicu</div>
+      <div class="card">
+        <div class="row">
+          <input type="text" id="linkTitleInput" placeholder="Naziv (npr. GitHub)" />
+        </div>
+        <div class="row">
+          <input type="url" id="linkUrlInput" placeholder="https://..." />
+        </div>
+        <button class="btn btn-primary" id="addLinkBtn">+ Sačuvaj link</button>
+      </div>
+
+      <div class="section-title">Tvoji linkovi</div>
+      <div class="card" id="linksContainer"></div>
+    </section>
+
+    <!-- TAB 3: IZDANJA -->
+    <section id="tab-releases" class="panel">
+      <div class="section-title">Pregled izdanja</div>
+
+      <div class="release-card">
+        <div class="release-head">
+          <span class="release-name">NEON DRIFT v1.0</span>
+          <span class="pill pill-live">UŽIVO</span>
+        </div>
+        <p class="release-desc">Noćni auto-put, nitro, combo near-miss bonusi i garaža. Android APK (5,94 MB).</p>
+        <ul class="release-list">
+          <li>Direktno preuzimanje sa APEX DROP sajta</li>
+          <li>Stabilno izdanje za testiranje na telefonu</li>
+        </ul>
+      </div>
+
+      <div class="release-card">
+        <div class="release-head">
+          <span class="release-name">APEX COMPANION v0.9</span>
+          <span class="pill pill-wip">U IZRADI</span>
+        </div>
+        <p class="release-desc">Pomoćna aplikacija za beleške, brze linkove i praćenje izdanja.</p>
+        <ul class="release-list">
+          <li>Lokalno čuvanje beleški i linkova (localStorage)</li>
+          <li>Prilagođeno za tamni režim i ekran telefona</li>
+          <li>Sledeći korak: pakovanje u .apk (WebView)</li>
+        </ul>
+      </div>
+
+      <div class="release-card">
+        <div class="release-head">
+          <span class="release-name">APEX ROOMS</span>
+          <span class="pill pill-plan">PLANIRANO</span>
+        </div>
+        <p class="release-desc">Budući modul u katalogu APEX DROP hub-a.</p>
+      </div>
+
+      <div class="release-card">
+        <div class="release-head">
+          <span class="release-name">STAL / PHONK PACK</span>
+          <span class="pill pill-plan">PLANIRANO</span>
+        </div>
+        <p class="release-desc">Alat i paket zvukova za dalju nadogradnju.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="notes">
+        <span class="icon">📝</span>
+        <span>Beleške</span>
+      </button>
+      <button class="nav-btn" data-tab="links">
+        <span class="icon">🔗</span>
+        <span>Linkovi</span>
+      </button>
+      <button class="nav-btn" data-tab="releases">
+        <span class="icon">🚀</span>
+        <span>Izdanja</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const NOTES_KEY = "apex_companion_notes_v1";
+    const LINKS_KEY = "apex_companion_links_v1";
+
+    const DEFAULT_LINKS = [
+      {
+        id: "hub",
+        title: "APEX DROP Hub",
+        url: "https://bucinvuk069-coder.github.io/Apex-drop/",
+        locked: true
+      },
+      {
+        id: "repo",
+        title: "GitHub Repozitorijum",
+        url: "https://github.com/bucinvuk069-coder/Apex-drop",
+        locked: true
+      },
+      {
+        id: "apk",
+        title: "Skini NEON DRIFT (.apk)",
+        url: "https://bucinvuk069-coder.github.io/Apex-drop/neon-drift.apk",
+        locked: true
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    // Tabs
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + target).classList.add("active");
+      });
+    });
+
+    // Notes logic
+    function loadNotes() {
+      try {
+        return JSON.parse(localStorage.getItem(NOTES_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveNotes(notes) {
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+    }
+
+    function renderNotes() {
+      const container = document.getElementById("notesContainer");
+      const notes = loadNotes();
+
+      if (notes.length === 0) {
+        container.innerHTML = `<div class="empty">Nema beleški. Dodaj prvu ideju gore.</div>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      notes.forEach((note, index) => {
+        const el = document.createElement("div");
+        el.className = "note-item" + (note.done ? " done" : "");
+
+        const check = document.createElement("button");
+        check.className = "note-check";
+        check.textContent = note.done ? "✓" : "";
+        check.addEventListener("click", () => {
+          notes[index].done = !notes[index].done;
+          saveNotes(notes);
+          renderNotes();
+        });
+
+        const body = document.createElement("div");
+        body.style.flex = "1";
+
+        const text = document.createElement("div");
+        text.className = "note-text";
+        text.textContent = note.text;
+
+        const meta = document.createElement("div");
+        meta.className = "note-meta";
+        meta.textContent = note.date || "";
+
+        body.appendChild(text);
+        body.appendChild(meta);
+
+        const del = document.createElement("button");
+        del.className = "btn btn-sm btn-danger";
+        del.textContent = "Obriši";
+        del.addEventListener("click", () => {
+          notes.splice(index, 1);
+          saveNotes(notes);
+          renderNotes();
+          showToast("Beleška obrisana");
+        });
+
+        el.appendChild(check);
+        el.appendChild(body);
+        el.appendChild(del);
+        container.appendChild(el);
+      });
+    }
+
+    document.getElementById("addNoteBtn").addEventListener("click", () => {
+      const input = document.getElementById("noteInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const notes = loadNotes();
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("sr-RS") + " " + now.toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" });
+      notes.unshift({ text, done: false, date: dateStr });
+      saveNotes(notes);
+      input.value = "";
+      renderNotes();
+      showToast("Beleška sačuvana");
+    });
+
+    // Links logic
+    function loadLinks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LINKS_KEY));
+        return Array.isArray(saved) && saved.length > 0 ? saved : DEFAULT_LINKS;
+      } catch {
+        return DEFAULT_LINKS;
+      }
+    }
+
+    function saveLinks(links) {
+      localStorage.setItem(LINKS_KEY, JSON.stringify(links));
+    }
+
+    function renderLinks() {
+      const container = document.getElementById("linksContainer");
+      const links = loadLinks();
+      container.innerHTML = "";
+
+      links.forEach((link, index) => {
+        const item = document.createElement("div");
+        item.className = "link-item";
+
+        const info = document.createElement("a");
+        info.className = "link-info";
+        info.href = link.url;
+        info.target = "_blank";
+        info.rel = "noopener noreferrer";
+        info.style.textDecoration = "none";
+        info.style.color = "inherit";
+
+        const title = document.createElement("div");
+        title.className = "link-title";
+        title.textContent = link.title;
+
+        const url = document.createElement("div");
+        url.className = "link-url";
+        url.textContent = link.url;
+
+        info.appendChild(title);
+        info.appendChild(url);
+
+        const actions = document.createElement("div");
+        actions.className = "link-actions";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "btn btn-sm";
+        copyBtn.textContent = "Kopiraj";
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(link.url);
+            showToast("Link kopiran");
+          } catch {
+            showToast("Nije uspelo kopiranje");
+          }
+        });
+        actions.appendChild(copyBtn);
+
+        if (!link.locked) {
+          const delBtn = document.createElement("button");
+          delBtn.className = "btn btn-sm btn-danger";
+          delBtn.textContent = "×";
+          delBtn.addEventListener("click", () => {
+            links.splice(index, 1);
+            saveLinks(links);
+            renderLinks();
+            showToast("Link obrisan");
+          });
+          actions.appendChild(delBtn);
+        }
+
+        item.appendChild(info);
+        item.appendChild(actions);
+        container.appendChild(item);
+      });
+    }
+
+    document.getElementById("addLinkBtn").addEventListener("click", () => {
+      const titleInput = document.getElementById("linkTitleInput");
+      const urlInput = document.getElementById("linkUrlInput");
+      const title = titleInput.value.trim();
+      let url = urlInput.value.trim();
+
+      if (!title || !url) {
+        showToast("Unesi naziv i link");
+        return;
+      }
+
+      if (!/^https?:\/\//i.test(url)) {
+        url = "https://" + url;
+      }
+
+      const links = loadLinks();
+      links.push({ id: Date.now().toString(), title, url, locked: false });
+      saveLinks(links);
+      titleInput.value = "";
+      urlInput.value = "";
+      renderLinks();
+      showToast("Link dodat");
+    });
+
+    renderNotes();
+    renderLinks();
+  </script>
+</body>
+</html>
